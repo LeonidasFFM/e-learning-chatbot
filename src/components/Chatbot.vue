@@ -31,14 +31,20 @@
 <script lang="ts" setup>
 import { ref, onMounted, watch } from 'vue'
 
+// Typ für Nachrichten
 type Message = {
   text: string
   sender: 'user' | 'bot'
   isLoading?: boolean
 }
 
+// Ref für den Chat-Verlauf und Eingabefeld
 const conversationId = ref('')
+const messages = ref<Message[]>([])
+const userInput = ref('')
+const chatWindow = ref<HTMLElement | null>(null) // Explizite Typisierung für das Ref
 
+// Props für Farben
 const props = defineProps({
   primaryColor: {
     type: String,
@@ -50,11 +56,8 @@ const props = defineProps({
   },
 })
 
-const messages = ref<Message[]>([])
-const userInput = ref('')
-const chatWindow = ref(null)
-
-const sendMessage = async () => {
+// Funktion zum Senden der Nachricht
+const sendMessage = async (): Promise<void> => {
   if (userInput.value.trim() === '') return
   messages.value.push({ text: userInput.value, sender: 'user' })
   const userMessage = userInput.value
@@ -72,7 +75,8 @@ const sendMessage = async () => {
   }
 }
 
-const typeMessage = (text) => {
+// Funktion für das Tippen der Nachricht
+const typeMessage = (text: string): void => {
   let i = 0
   const typedText = ref('')
   const interval = setInterval(() => {
@@ -88,7 +92,8 @@ const typeMessage = (text) => {
   }, 30)
 }
 
-const makeApiRequest = async (message) => {
+// API-Anfrage
+const makeApiRequest = async (message: string): Promise<string> => {
   try {
     const response = await fetch('http://localhost/v1/chat-messages', {
       method: 'POST',
@@ -119,6 +124,7 @@ const makeApiRequest = async (message) => {
   }
 }
 
+// Nachrichten beobachten und scrollen
 watch(messages, () => {
   setTimeout(() => {
     if (chatWindow.value) {
@@ -127,6 +133,7 @@ watch(messages, () => {
   }, 0)
 })
 
+// Bot-Nachricht beim Start
 onMounted(() => {
   setTimeout(() => {
     messages.value.push({ text: 'Hallo, wie kann ich Dir heute helfen?', sender: 'bot' })
