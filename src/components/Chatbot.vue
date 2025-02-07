@@ -151,7 +151,9 @@ onMounted(() => {
 }
 
 .chatbot-container {
-  position: relative;
+  position: fixed; /* Fixiert den Chatbot unten rechts */
+  bottom: 20px;
+  right: 20px;
   width: 400px;
   height: 500px;
   border: 1px solid #ccc;
@@ -160,7 +162,7 @@ onMounted(() => {
   flex-direction: column;
   overflow: hidden;
   font-family: 'FigtreeVF', serif;
-  background-color: transparent !important;
+  background-color: transparent !important; /* Hintergrund transparent setzen */
 }
 
 .chat-header {
@@ -175,15 +177,14 @@ onMounted(() => {
   z-index: 10;
 }
 
-.chat-window {
+chat-window {
   flex: 1;
   overflow-y: auto;
   padding: 10px;
-  background-color: #f9f9f9;
+  background-color: transparent !important; /* Hintergrund entfernen */
   display: flex;
-  flex-direction: column; /* Nachrichten nach unten ausrichten */
-  justify-content: flex-start; /* Nachrichten nach oben ausrichten */
-  font-family: 'FigtreeVF', sans-serif;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .message {
@@ -276,7 +277,7 @@ onMounted(() => {
 .input-area {
   display: flex;
   padding: 10px;
-  background-color: white;
+  background-color: transparent !important; /* Hintergrund entfernen */
 }
 
 input {
