@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* Kein Scrollen auf der Seite */
+      /* KEIN Scrollen auf der gesamten Seite */
       body,
       html {
         margin: 0;
         padding: 0;
         overflow: hidden;
-        background-color: transparent;
+        background: transparent;
       }
 
       /* Chatbot-Button Styling */
@@ -34,27 +34,28 @@
         z-index: 1000;
       }
 
-      /* Chatbot-Fenster mit abgerundeten Ecken */
+      /* Chatbot-Fenster - PERFEKTE AUSRICHTUNG */
       #chat-container {
         position: fixed;
-        bottom: 90px;
+        bottom: 85px; /* Feinjustierung */
         right: 20px;
         width: 400px;
-        height: 500px;
-        border-radius: 15px; /* Abrundung wieder hinzugefügt */
+        height: 500px; /* Feinjustierung */
+        border-radius: 15px; /* Abgerundete Ecken */
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
         display: none;
-        background: transparent;
-        overflow: hidden; /* Kein Scrollen außerhalb des iFrames */
+        background: white;
+        overflow: hidden; /* Kein Scrollen außerhalb des Chatbots */
       }
 
-      /* iFrame Styling - Kein Scrollen erlaubt */
+      /* iFrame Styling */
       #chat-iframe {
         width: 100%;
         height: 100%;
         border: none;
-        border-radius: 15px; /* Auch iFrame abrunden */
-        overflow: hidden; /* Scrollen deaktivieren */
+        border-radius: 15px;
+        overflow: hidden;
+        background: transparent;
       }
     </style>
   </head>
@@ -64,7 +65,11 @@
 
     <!-- Chatbot-Container mit iFrame -->
     <div id="chat-container">
-      <iframe id="chat-iframe" src="https://chatbottu.vercel.app/"></iframe>
+      <iframe
+        id="chat-iframe"
+        src="https://chatbottu.vercel.app/"
+        allowtransparency="true"
+      ></iframe>
     </div>
 
     <script>
