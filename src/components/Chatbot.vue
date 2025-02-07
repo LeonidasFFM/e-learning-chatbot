@@ -160,6 +160,7 @@ onMounted(() => {
   flex-direction: column;
   overflow: hidden;
   font-family: 'FigtreeVF', serif;
+  background-color: transparent !important;
 }
 
 .chat-header {
