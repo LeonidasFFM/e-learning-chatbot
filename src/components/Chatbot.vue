@@ -152,8 +152,7 @@ onMounted(() => {
 
 .chatbot-container {
   position: relative;
-  width: 100%;
-  max-width: 400px;
+  width: 400px;
   height: 500px;
   border: 1px solid #ccc;
   border-radius: 8px;
