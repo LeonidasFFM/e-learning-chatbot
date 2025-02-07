@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* KEIN Scrollen auf der gesamten Seite */
+      /* Verhindert schwarzen Hintergrund der gesamten Seite */
       body,
       html {
         margin: 0;
         padding: 0;
         overflow: hidden;
-        background: transparent;
+        background: rgba(255, 255, 255, 0); /* Transparenter Hintergrund */
       }
 
       /* Chatbot-Button Styling */
@@ -44,11 +44,11 @@
         border-radius: 15px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
         display: none;
-        background: none;
+        background: transparent; /* Hintergrund entfernen */
         overflow: hidden;
       }
 
-      /* iFrame Styling - Transparenz ERZWINGEN */
+      /* iFrame Styling */
       #chat-iframe {
         width: 100%;
         height: 100%;
@@ -68,7 +68,7 @@
         id="chat-iframe"
         src="https://chatbottu.vercel.app/"
         allowtransparency="true"
-        style="background: transparent !important"
+        style="background: transparent"
       ></iframe>
     </div>
 
