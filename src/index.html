@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* Button-Styling */
+      /* Verhindert Scrollen auf der ganzen Seite */
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      /* Chatbot-Button Styling */
       #chat-button {
         position: fixed;
         bottom: 20px;
@@ -24,17 +32,24 @@
         box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
       }
 
-      /* iFrame Styling */
-      #chat-iframe {
+      /* Chatbot-Fenster (iFrame) */
+      #chat-container {
         position: fixed;
         bottom: 80px;
         right: 20px;
         width: 400px;
         height: 500px;
-        border: none;
-        display: none;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
         border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        display: none;
+        overflow: hidden;
+      }
+
+      /* iFrame genau anpassen */
+      #chat-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
       }
     </style>
   </head>
@@ -42,18 +57,22 @@
     <!-- Chatbot-Button -->
     <button id="chat-button">💬</button>
 
-    <!-- iFrame mit Chatbot -->
-    <iframe id="chat-iframe" src="https://chatbottu.vercel.app/"></iframe>
+    <!-- Chatbot-Container mit iFrame -->
+    <div id="chat-container">
+      <iframe id="chat-iframe" src="https://chatbottu.vercel.app/"></iframe>
+    </div>
 
     <script>
       const chatButton = document.getElementById('chat-button')
-      const chatIframe = document.getElementById('chat-iframe')
+      const chatContainer = document.getElementById('chat-container')
 
       chatButton.addEventListener('click', () => {
-        if (chatIframe.style.display === 'none' || chatIframe.style.display === '') {
-          chatIframe.style.display = 'block'
+        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
+          chatContainer.style.display = 'block'
+          chatButton.textContent = '⬇️' // Pfeil nach unten
         } else {
-          chatIframe.style.display = 'none'
+          chatContainer.style.display = 'none'
+          chatButton.textContent = '💬' // Sprechblase
         }
       })
     </script>
