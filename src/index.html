@@ -1,61 +1,68 @@
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chatbot TU</title>
-    <style>
-      /* Button-Styling */
-      #chat-button {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background-color: #005aa9;
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 60px;
-        height: 60px;
-        font-size: 24px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+<template>
+  <div class="chatbot-container" :class="{ open: isOpen }">
+    <button @click="toggleChat" class="chat-toggle">
+      <img v-if="!isOpen" src="/assets/speech-bubble-icon.svg" alt="Chat öffnen" />
+      <img v-else src="/assets/down-arrow-icon.svg" alt="Chat schließen" />
+    </button>
+    <div v-if="isOpen" class="chat-window">
+      <iframe src="https://chatbottu.vercel.app/" class="chat-frame"></iframe>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        isOpen: false,
       }
+    },
+    methods: {
+      toggleChat() {
+        this.isOpen = !this.isOpen
+      },
+    },
+  }
+</script>
 
-      /* iFrame Styling */
-      #chat-iframe {
-        position: fixed;
-        bottom: 80px;
-        right: 20px;
-        width: 400px;
-        height: 500px;
-        border: none;
-        display: none;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-        border-radius: 10px;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Chatbot-Button -->
-    <button id="chat-button">💬</button>
+<style scoped>
+  .chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 400px;
+    height: 500px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 
-    <!-- iFrame mit Chatbot -->
-    <iframe id="chat-iframe" src="https://chatbottu.vercel.app/"></iframe>
+  .chatbot-container:not(.open) {
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    box-shadow: none;
+  }
 
-    <script>
-      const chatButton = document.getElementById('chat-button')
-      const chatIframe = document.getElementById('chat-iframe')
+  .chat-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 
-      chatButton.addEventListener('click', () => {
-        if (chatIframe.style.display === 'none' || chatIframe.style.display === '') {
-          chatIframe.style.display = 'block'
-        } else {
-          chatIframe.style.display = 'none'
-        }
-      })
-    </script>
-  </body>
-</html>
+  .chat-window {
+    width: 100%;
+    height: 100%;
+  }
+
+  .chat-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
