@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* Verhindert Scrollen der gesamten Seite */
+      /* Kein Scrollen auf der Seite */
       body,
       html {
         margin: 0;
@@ -34,24 +34,27 @@
         z-index: 1000;
       }
 
-      /* Chatbot-Fenster (iFrame-Container) */
+      /* Chatbot-Fenster mit abgerundeten Ecken */
       #chat-container {
         position: fixed;
-        bottom: 90px; /* Feinjustierung */
+        bottom: 90px;
         right: 20px;
         width: 400px;
-        height: 500px; /* Feinjustierung */
-        border-radius: 10px;
+        height: 500px;
+        border-radius: 15px; /* Abrundung wieder hinzugefügt */
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
         display: none;
-        background: white;
+        background: transparent;
+        overflow: hidden; /* Kein Scrollen außerhalb des iFrames */
       }
 
-      /* iFrame Styling */
+      /* iFrame Styling - Kein Scrollen erlaubt */
       #chat-iframe {
         width: 100%;
         height: 100%;
         border: none;
+        border-radius: 15px; /* Auch iFrame abrunden */
+        overflow: hidden; /* Scrollen deaktivieren */
       }
     </style>
   </head>
