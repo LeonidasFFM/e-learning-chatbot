@@ -11,7 +11,7 @@
         margin: 0;
         padding: 0;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0); /* Transparenter Hintergrund */
+        background: rgba(255, 255, 255, 0);
       }
 
       /* Chatbot-Button Styling */
@@ -43,8 +43,8 @@
         height: 500px;
         border-radius: 15px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-        display: none;
-        background: transparent; /* Hintergrund entfernen */
+        display: none !important; /* Sicherstellen, dass es erst versteckt ist */
+        background: transparent;
         overflow: hidden;
       }
 
@@ -73,17 +73,23 @@
     </div>
 
     <script>
-      const chatButton = document.getElementById('chat-button')
-      const chatContainer = document.getElementById('chat-container')
+      document.getElementById('chat-button').addEventListener('click', function () {
+        const chatContainer = document.getElementById('chat-container')
 
-      chatButton.addEventListener('click', () => {
-        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-          chatContainer.style.display = 'block'
-          chatButton.textContent = '⬇️' // Pfeil nach unten
-        } else {
-          chatContainer.style.display = 'none'
-          chatButton.textContent = '💬' // Sprechblase
+        if (!chatContainer) {
+          console.error('Chat-Container nicht gefunden!')
+          return
         }
+
+        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
+          chatContainer.style.setProperty('display', 'block', 'important')
+          this.textContent = '⬇️'
+        } else {
+          chatContainer.style.setProperty('display', 'none', 'important')
+          this.textContent = '💬'
+        }
+
+        console.log('Neuer display-Wert:', chatContainer.style.display)
       })
     </script>
   </body>
