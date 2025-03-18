@@ -3,7 +3,7 @@
     class="chatbot-container"
     :style="{ '--primary-color': primaryColor, '--secondary-color': secondaryColor }"
   >
-    <div class="chat-header">TU Darmstadt Chatbot</div>
+    <div class="chat-header">E-Learning Chatbot</div>
     <div class="chat-window" ref="chatWindow">
       <div v-for="(message, index) in messages" :key="index" :class="['message', message.sender]">
         <img v-if="message.sender === 'bot'" src="../assets/logo.svg" class="bot-logo" />
