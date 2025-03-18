@@ -60,7 +60,16 @@
   </head>
   <body>
     <!-- Chatbot-Button -->
-    <button id="chat-button">💬</button>
+    <!-- Chatbot-Button -->
+    <button id="chat-button">
+      <img
+        src="assets/Icon-Chatbot-up.jpg"
+        alt="Chat öffnen"
+        id="chat-button-icon"
+        width="40"
+        height="40"
+      />
+    </button>
 
     <!-- Chatbot-Container mit iFrame -->
     <div id="chat-container">
@@ -75,6 +84,7 @@
     <script>
       document.getElementById('chat-button').addEventListener('click', function () {
         const chatContainer = document.getElementById('chat-container')
+        const chatButtonIcon = document.getElementById('chat-button-icon')
 
         if (!chatContainer) {
           console.error('Chat-Container nicht gefunden!')
@@ -83,10 +93,10 @@
 
         if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
           chatContainer.style.setProperty('display', 'block', 'important')
-          this.textContent = '⬇️'
+          chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg' // Bild für "schließen"
         } else {
           chatContainer.style.setProperty('display', 'none', 'important')
-          this.textContent = '💬'
+          chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg' // Bild für "öffnen"
         }
 
         console.log('Neuer display-Wert:', chatContainer.style.display)
