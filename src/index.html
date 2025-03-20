@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* Verhindert schwarzen Hintergrund und erhält das Scrollen der Website */
+      /* Verhindert einen schwarzen Hintergrund und sorgt für normales Scrollverhalten */
       body,
       html {
         margin: 0;
@@ -14,14 +14,14 @@
         background: transparent;
       }
 
-      /* Chatbot-Button Styling */
+      /* Styling für den Chatbot-Button */
       #chat-button {
-        position: fixed;
+        position: fixed; /* Fixiert den Button unten rechts */
         bottom: 20px;
         right: 20px;
         background-color: #005aa9;
         border: none;
-        border-radius: 50%;
+        border-radius: 50%; /* Runde Form */
         width: 60px;
         height: 60px;
         cursor: pointer;
@@ -33,7 +33,7 @@
         overflow: hidden;
       }
 
-      /* Bild innerhalb des Buttons */
+      /* Anpassung des Bildes im Chat-Button */
       #chat-button img {
         width: 80%;
         height: 80%;
@@ -41,21 +41,21 @@
         object-position: center;
       }
 
-      /* Chatbot-Fenster */
+      /* Styling für das Chatbot-Fenster */
       #chat-container {
         position: fixed;
-        bottom: 85px;
+        bottom: 85px; /* Position über dem Button */
         right: 20px;
         width: 400px;
         height: 500px;
         border-radius: 15px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-        display: none;
+        display: none; /* Standardmäßig ausgeblendet */
         background: white;
         overflow: hidden;
       }
 
-      /* iFrame Styling */
+      /* iFrame Styling für den Chat-Inhalt */
       #chat-iframe {
         width: 100%;
         height: 100%;
@@ -70,12 +70,12 @@
     </style>
   </head>
   <body>
-    <!-- Chatbot-Button -->
+    <!-- Chatbot-Button, der das Chat-Fenster ein- und ausblendet -->
     <button id="chat-button">
       <img src="assets/Icon-Chatbot-up.jpg" alt="Chat öffnen" id="chat-button-icon" />
     </button>
 
-    <!-- Chatbot-Container mit iFrame -->
+    <!-- Chatbot-Container mit iFrame für die Chat-Anwendung -->
     <div id="chat-container">
       <iframe
         id="chat-iframe"
@@ -86,16 +86,18 @@
     </div>
 
     <script>
+      // Event-Listener für das Klicken auf den Chat-Button
       document.getElementById('chat-button').addEventListener('click', function () {
         const chatContainer = document.getElementById('chat-container')
         const chatButtonIcon = document.getElementById('chat-button-icon')
 
+        // Überprüfen, ob das Chat-Fenster sichtbar ist und entsprechend umschalten
         if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-          chatContainer.style.display = 'block'
-          chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg' // Icon für "schließen"
+          chatContainer.style.display = 'block' // Chat anzeigen
+          chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg' // Icon für "schließen" setzen
         } else {
-          chatContainer.style.display = 'none'
-          chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg' // Icon für "öffnen"
+          chatContainer.style.display = 'none' // Chat ausblenden
+          chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg' // Icon für "öffnen" setzen
         }
       })
     </script>

@@ -6,13 +6,18 @@
     <div class="chat-header">E-Learning Chatbot</div>
     <div class="chat-window" ref="chatWindow">
       <div v-for="(message, index) in messages" :key="index" :class="['message', message.sender]">
+        <!-- Bot-Logo wird angezeigt, wenn die Nachricht vom Bot kommt -->
         <img v-if="message.sender === 'bot'" src="../assets/logo.svg" class="bot-logo" />
         <span v-html="message.text"></span>
+
+        <!-- Ladeanimation für Bot-Nachrichten -->
         <div v-if="message.isLoading && !message.text" class="loading-dots">
           <span>.</span><span>.</span><span>.</span>
         </div>
       </div>
     </div>
+
+    <!-- Eingabebereich für den Benutzer -->
     <div class="input-area">
       <input
         v-model="userInput"
@@ -30,20 +35,21 @@
 <script lang="ts" setup>
 import { ref, onMounted, watch } from 'vue'
 
-// Typ für Nachrichten
+// Definition des Typs für Nachrichten
+// Eine Nachricht hat einen Text, einen Sender (Benutzer oder Bot) und optional eine Ladeanimation
 type Message = {
   text: string
   sender: 'user' | 'bot'
   isLoading?: boolean
 }
 
-// Refs für den Chat-Verlauf und Eingabefeld
-const conversationId = ref('')
-const messages = ref<Message[]>([])
-const userInput = ref('')
-const chatWindow = ref<HTMLElement | null>(null)
+// Reaktive Variablen für den Chat-Verlauf und die Benutzereingabe
+const conversationId = ref('') // Speichert die Konversations-ID
+const messages = ref<Message[]>([]) // Enthält die Liste der Nachrichten
+const userInput = ref('') // Speichert die Benutzereingabe
+const chatWindow = ref<HTMLElement | null>(null) // Referenz für das Chat-Fenster
 
-// Props für Farben
+// Eigenschaften (Props) für anpassbare Farben
 const props = defineProps({
   primaryColor: {
     type: String,
@@ -55,43 +61,50 @@ const props = defineProps({
   },
 })
 
-// Funktion zum Senden der Nachricht
+// Funktion zum Senden einer Nachricht
 const sendMessage = async (): Promise<void> => {
-  if (userInput.value.trim() === '') return
+  if (userInput.value.trim() === '') return // Keine leeren Nachrichten senden
+
+  // Benutzer-Nachricht zur Nachrichtenliste hinzufügen
   messages.value.push({ text: userInput.value, sender: 'user' })
 
-  const userMessage = userInput.value
-  userInput.value = ''
+  const userMessage = userInput.value // Eingabetext speichern
+  userInput.value = '' // Eingabefeld leeren
 
-  // Ladeanimation für den Bot anzeigen
+  // Ladeanimation für den Bot hinzufügen
   messages.value.push({ text: '', sender: 'bot', isLoading: true })
 
   try {
+    // API-Anfrage senden und Antwort empfangen
     const response = await makeApiRequest(userMessage)
+
+    // Nachricht langsam anzeigen (simuliertes Tippen)
     typeMessage(response)
   } catch (error) {
     console.error('Error sending message:', error)
+
+    // Fehlermeldung anzeigen, falls die Anfrage fehlschlägt
     typeMessage('Sorry, es ist leider ein Fehler aufgetreten.')
   }
 }
 
-// Funktion für das Tippen der Nachricht
+// Funktion, um eine Nachricht langsam einzutippen
 const typeMessage = (text: string): void => {
   let i = 0
-  const typedText = ref('')
+  const typedText = ref('') // Temporärer Speicher für den angezeigten Text
   const interval = setInterval(() => {
     if (i < text.length) {
-      typedText.value += text[i]
+      typedText.value += text[i] // Zeichenweise Text hinzufügen
       i++
       messages.value[messages.value.length - 1].text = typedText.value
     } else {
-      clearInterval(interval)
-      messages.value[messages.value.length - 1].isLoading = false
+      clearInterval(interval) // Intervall beenden, wenn der ganze Text angezeigt wurde
+      messages.value[messages.value.length - 1].isLoading = false // Ladeanimation beenden
     }
   }, 30)
 }
 
-// API-Anfrage
+// Funktion für die API-Anfrage
 const makeApiRequest = async (message: string): Promise<string> => {
   try {
     const response = await fetch('http://localhost/v1/chat-messages', {
@@ -111,37 +124,38 @@ const makeApiRequest = async (message: string): Promise<string> => {
     })
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+      throw new Error(`HTTP error! status: ${response.status}`) // Fehler werfen, falls die Anfrage fehlschlägt
     }
 
     const data = await response.json()
-    conversationId.value = data.conversation_id
-    return data.answer
+    conversationId.value = data.conversation_id // Konversations-ID aktualisieren
+    return data.answer // Antwort zurückgeben
   } catch (error) {
     console.error('API request failed:', error)
-    throw error
+    throw error // Fehler weiterreichen
   }
 }
 
-// Nachrichten beobachten und scrollen
+// Beobachtet Änderungen in der Nachrichtenliste und scrollt automatisch nach unten
 watch(messages, () => {
   setTimeout(() => {
     if (chatWindow.value) {
-      chatWindow.value.scrollTop = chatWindow.value.scrollHeight
+      chatWindow.value.scrollTop = chatWindow.value.scrollHeight // Scrollt das Chat-Fenster nach unten
     }
   }, 0)
 })
 
-// Bot-Nachricht beim Start
+// Zeigt eine initiale Bot-Nachricht beim Laden der Komponente
 onMounted(() => {
   setTimeout(() => {
     messages.value.push({ text: 'Hallo, wie kann ich Dir heute helfen?', sender: 'bot' })
     typeMessage('Hallo, wie kann ich Dir heute helfen?')
-  }, 1000)
+  }, 1000) // Verzögerung von einer Sekunde für realistischere Wirkung
 })
 </script>
 
 <style scoped>
+/* Einbindung einer benutzerdefinierten Schriftart */
 @font-face {
   font-family: 'FigtreeVF';
   src: url('https://fonts.example.com/FigtreeVF.woff2') format('woff2');
@@ -149,6 +163,7 @@ onMounted(() => {
   font-display: swap;
 }
 
+/* Styling für den Chatbot-Container */
 .chatbot-container {
   position: fixed; /* Fixiert den Chatbot an einer Stelle */
   bottom: 0; /* Am unteren Rand des Fensters */
@@ -165,6 +180,7 @@ onMounted(() => {
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+/* Styling für die Kopfzeile des Chatbots */
 .chat-header {
   background-color: var(--primary-color);
   color: white;
@@ -177,6 +193,7 @@ onMounted(() => {
   z-index: 10;
 }
 
+/* Styling für das Nachrichtenfenster */
 .chat-window {
   flex: 1;
   overflow-y: auto;
@@ -188,6 +205,7 @@ onMounted(() => {
   font-family: 'FigtreeVF', sans-serif;
 }
 
+/* Styling für Nachrichtenblöcke */
 .message {
   margin-bottom: 10px;
   padding: 7px 12px;
@@ -199,6 +217,7 @@ onMounted(() => {
   align-items: flex-start;
 }
 
+/* Styling für Benutzer-Nachrichten */
 .message.user {
   background-color: var(--primary-color);
   color: white;
@@ -208,6 +227,7 @@ onMounted(() => {
   font-size: 14px;
 }
 
+/* Styling für Bot-Nachrichten */
 .message.bot {
   background-color: var(--secondary-color);
   color: #333;
@@ -216,6 +236,7 @@ onMounted(() => {
   font-size: 14px;
 }
 
+/* Animationsstil für das Einblenden von Nachrichten */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -227,6 +248,7 @@ onMounted(() => {
   }
 }
 
+/* Styling für das Bot-Logo */
 .bot-logo {
   width: 24px;
   height: 24px;
@@ -235,6 +257,7 @@ onMounted(() => {
   align-self: flex-start;
 }
 
+/* Styling für die Ladeanimation (Punkte) */
 .loading-dots {
   display: flex;
   align-items: center;
@@ -260,6 +283,7 @@ onMounted(() => {
   animation-delay: 0.4s;
 }
 
+/* Animationsstil für die Ladepunkte */
 @keyframes dot {
   0% {
     opacity: 0;
@@ -272,6 +296,7 @@ onMounted(() => {
   }
 }
 
+/* Styling für den Eingabebereich */
 .input-area {
   display: flex;
   padding: 10px;
@@ -279,6 +304,7 @@ onMounted(() => {
   gap: 5px;
 }
 
+/* Styling für das Eingabefeld */
 input {
   flex: 1;
   padding: 8px 12px;
@@ -287,6 +313,7 @@ input {
   font-size: 14px;
 }
 
+/* Styling für den Senden-Button */
 button {
   background-color: var(--primary-color);
   border: none;
@@ -299,6 +326,7 @@ button {
   cursor: pointer;
 }
 
+/* Styling für das Senden-Icon */
 button img.send-icon {
   width: 18px;
   height: 18px;
