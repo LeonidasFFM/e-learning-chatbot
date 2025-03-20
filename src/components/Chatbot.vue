@@ -150,7 +150,9 @@ onMounted(() => {
 }
 
 .chatbot-container {
-  position: relative;
+  position: fixed; /* Fixiert den Chatbot an einer Stelle */
+  bottom: 0; /* Am unteren Rand des Fensters */
+  right: 0; /* Am rechten Rand des Fensters */
   width: 400px;
   height: 500px;
   border: 1px solid #ccc;
@@ -160,6 +162,7 @@ onMounted(() => {
   overflow: hidden;
   font-family: 'FigtreeVF', serif;
   background-color: transparent !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .chat-header {
