@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot TU</title>
     <style>
-      /* Verhindert schwarzen Hintergrund der gesamten Seite */
+      /* Verhindert schwarzen Hintergrund und erhält das Scrollen der Website */
       body,
       html {
         margin: 0;
         padding: 0;
-        overflow: auto !important; /* Website bleibt scrollbar */
-        background: rgba(255, 255, 255, 0);
+        overflow: auto;
+        background: transparent;
       }
 
       /* Chatbot-Button Styling */
@@ -50,21 +50,9 @@
         height: 500px;
         border-radius: 15px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-        display: none !important;
-        background: white; /* Hintergrund Weiß setzen, um schwarze Ränder zu eliminieren */
+        display: none;
+        background: white;
         overflow: hidden;
-
-        /* 🔥 Verhindert Bewegung */
-        touch-action: none;
-        user-select: none;
-        pointer-events: auto;
-
-        /* 🔥 Blockiert Scrollen innerhalb des Containers */
-        overflow: hidden;
-
-        /* 🔥 Fixiert den Chat exakt an der Position */
-        transform: translate(0, 0) !important;
-        will-change: transform;
       }
 
       /* iFrame Styling */
@@ -74,30 +62,10 @@
         border: none;
         border-radius: 15px;
         background-color: white;
-
-        /* 🔥 Stellt sicher, dass es sich nicht verschieben lässt */
         position: absolute;
         top: 0;
         left: 0;
-
-        /* 🔥 Blockiert Scrollen im iFrame */
         overflow: hidden;
-        scroll-behavior: none;
-
-        /* 🔥 Verhindert jegliches versehentliches Verschieben */
-        touch-action: none;
-        pointer-events: auto;
-      }
-
-      /* Blockiert versehentliches Ziehen des Containers */
-      #chat-container,
-      #chat-iframe {
-        -webkit-user-drag: none;
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
       }
     </style>
   </head>
@@ -113,7 +81,7 @@
         id="chat-iframe"
         src="https://chatbottu.vercel.app/"
         allowtransparency="true"
-        style="background: transparent"
+        scrolling="no"
       ></iframe>
     </div>
 
@@ -122,20 +90,13 @@
         const chatContainer = document.getElementById('chat-container')
         const chatButtonIcon = document.getElementById('chat-button-icon')
 
-        if (!chatContainer) {
-          console.error('Chat-Container nicht gefunden!')
-          return
-        }
-
         if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-          chatContainer.style.setProperty('display', 'block', 'important')
+          chatContainer.style.display = 'block'
           chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg' // Icon für "schließen"
         } else {
-          chatContainer.style.setProperty('display', 'none', 'important')
+          chatContainer.style.display = 'none'
           chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg' // Icon für "öffnen"
         }
-
-        console.log('Neuer display-Wert:', chatContainer.style.display)
       })
     </script>
   </body>
