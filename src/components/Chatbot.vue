@@ -276,6 +276,7 @@ onMounted(() => {
   display: flex;
   padding: 10px;
   background-color: white;
+  gap: 5px;
 }
 
 input {
