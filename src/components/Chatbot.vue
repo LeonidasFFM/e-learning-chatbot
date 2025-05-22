@@ -63,49 +63,26 @@ const props = defineProps({
 
 // Funktion zum Senden einer Nachricht
 const sendMessage = async (): Promise<void> => {
-  if (userInput.value.trim() === '') return // Keine leeren Nachrichten senden
+  if (userInput.value.trim() === '') return
 
-  // Benutzer-Nachricht zur Nachrichtenliste hinzufügen
   messages.value.push({ text: userInput.value, sender: 'user' })
 
-  const userMessage = userInput.value // Eingabetext speichern
-  userInput.value = '' // Eingabefeld leeren
+  const userMessage = userInput.value
+  userInput.value = ''
 
-  // Ladeanimation für den Bot hinzufügen
   messages.value.push({ text: '', sender: 'bot', isLoading: true })
 
   try {
-    // API-Anfrage senden und Antwort empfangen
-    const response = await makeApiRequest(userMessage)
-
-    // Nachricht langsam anzeigen (simuliertes Tippen)
-    typeMessage(response)
+    await makeApiRequest(userMessage)
   } catch (error) {
     console.error('Error sending message:', error)
-
-    // Fehlermeldung anzeigen, falls die Anfrage fehlschlägt
-    typeMessage('Sorry, es ist leider ein Fehler aufgetreten.')
+    messages.value[messages.value.length - 1].text = 'Sorry, es ist leider ein Fehler aufgetreten.'
+    messages.value[messages.value.length - 1].isLoading = false
   }
 }
 
-// Funktion, um eine Nachricht langsam einzutippen
-const typeMessage = (text: string): void => {
-  let i = 0
-  const typedText = ref('') // Temporärer Speicher für den angezeigten Text
-  const interval = setInterval(() => {
-    if (i < text.length) {
-      typedText.value += text[i] // Zeichenweise Text hinzufügen
-      i++
-      messages.value[messages.value.length - 1].text = typedText.value
-    } else {
-      clearInterval(interval) // Intervall beenden, wenn der ganze Text angezeigt wurde
-      messages.value[messages.value.length - 1].isLoading = false // Ladeanimation beenden
-    }
-  }, 30)
-}
-
 // Funktion für die API-Anfrage
-const makeApiRequest = async (message: string): Promise<string> => {
+const makeApiRequest = async (message: string): Promise<void> => {
   try {
     const response = await fetch('http://localhost/v1/chat-messages', {
       method: 'POST',
@@ -116,23 +93,49 @@ const makeApiRequest = async (message: string): Promise<string> => {
       body: JSON.stringify({
         inputs: {},
         query: message,
-        response_mode: 'blocking',
+        response_mode: 'streaming',
         conversation_id: conversationId.value,
         user: 'abc-123',
         files: [],
       }),
     })
 
-    if (!response.ok) {
+    if (!response.ok || !response.body) {
       throw new Error(`HTTP error! status: ${response.status}`) // Fehler werfen, falls die Anfrage fehlschlägt
     }
 
-    const data = await response.json()
-    conversationId.value = data.conversation_id // Konversations-ID aktualisieren
-    return data.answer // Antwort zurückgeben
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder('utf-8')
+    let fullText = ''
+
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+
+      const chunk = decoder.decode(value, { stream: true })
+      const lines = chunk.split('\n')
+
+      for (const line of lines) {
+        if (line.startsWith('data:')) {
+          const data = line.replace('data:', '').trim()
+          if (data === '[DONE]') continue
+
+          try {
+            const parsed = JSON.parse(data)
+            const token = parsed.answer || ''
+            for (const char of token) {
+              fullText += char
+              messages.value[messages.value.length - 1].text = fullText
+              await new Promise((resolve) => setTimeout(resolve, 15)) // Tipp-Geschwindigkeit
+            }
+          } catch (err) {
+            console.error('Streaming parse error:', err)
+          }
+        }
+      }
+    }
   } catch (error) {
-    console.error('API request failed:', error)
-    throw error // Fehler weiterreichen
+    console.error('Streaming API error:', error)
   }
 }
 
@@ -148,9 +151,9 @@ watch(messages, () => {
 // Zeigt eine initiale Bot-Nachricht beim Laden der Komponente
 onMounted(() => {
   setTimeout(() => {
-    messages.value.push({ text: 'Hallo, wie kann ich Dir heute helfen?', sender: 'bot' })
-    typeMessage('Hallo, wie kann ich Dir heute helfen?')
-  }, 1000) // Verzögerung von einer Sekunde für realistischere Wirkung
+    messages.value.push({ text: '', sender: 'bot', isLoading: true })
+    makeApiRequest('Hallo, wie kann ich Dir heute helfen?')
+  }, 1000)
 })
 </script>
 
