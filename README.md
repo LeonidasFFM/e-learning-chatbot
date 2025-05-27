@@ -7,7 +7,7 @@ Ein lokal betriebener E-Learning-Chatbot.
 ### Repository klonen
 
 ```bash
-git clone https://github.com/LeonidasFFM/Chatbot.git
+git clone https://git.hda.onl/ai/e-learning-difychat.git
 cd Chatbot
 ```
 
