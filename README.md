@@ -133,13 +133,14 @@ Falls du den Chatbot als Button öffnen möchtest, kannst du diesen Code verwend
   </head>
   <body>
     <button id="chat-button">
-      <img src="assets/Icon-Chatbot-up.jpg" alt="Chat öffnen" id="chat-button-icon" />
+      <img src="assets/Icon-Chatbot-up.jpg" alt="Chat öffnen" id="chat-icon-up" />
+      <img src="assets/Icon-Chatbot-down.jpg" alt="Chat schließen" id="chat-icon-down" />
     </button>
 
     <div id="chat-container">
       <iframe
         id="chat-iframe"
-        src="https://chatbottu.vercel.app/"
+        src="http://<SERVER_ANGEBEN>:3001/"
         allowtransparency="true"
         scrolling="no"
       ></iframe>
@@ -147,16 +148,15 @@ Falls du den Chatbot als Button öffnen möchtest, kannst du diesen Code verwend
 
     <script>
       document.getElementById('chat-button').addEventListener('click', function () {
-        const chatContainer = document.getElementById('chat-container')
-        const chatButtonIcon = document.getElementById('chat-button-icon')
+        var chatContainer = document.getElementById('chat-container')
+        var iconUp = document.getElementById('chat-icon-up')
+        var iconDown = document.getElementById('chat-icon-down')
 
-        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-          chatContainer.style.display = 'block'
-          chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg'
-        } else {
-          chatContainer.style.display = 'none'
-          chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg'
-        }
+        var isVisible = chatContainer.style.display === 'block'
+
+        chatContainer.style.display = isVisible ? 'none' : 'block'
+        iconUp.style.display = isVisible ? 'block' : 'none'
+        iconDown.style.display = isVisible ? 'none' : 'block'
       })
     </script>
   </body>
