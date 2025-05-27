@@ -169,7 +169,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: 'FigtreeVF', serif;
+  font-family: serif;
   background-color: transparent !important;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
 }
@@ -196,7 +196,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  font-family: 'FigtreeVF', sans-serif;
+  font-family: sans-serif;
 }
 
 /* Styling für Nachrichtenblöcke */
