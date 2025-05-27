@@ -88,8 +88,8 @@
     <script>
       // Event-Listener für das Klicken auf den Chat-Button
       document.getElementById('chat-button').addEventListener('click', function () {
-        const chatContainer = document.getElementById('chat-container')
-        const chatButtonIcon = document.getElementById('chat-button-icon')
+        var chatContainer = document.getElementById('chat-container')
+        var chatButtonIcon = document.getElementById('chat-button-icon')
 
         // Überprüfen, ob das Chat-Fenster sichtbar ist und entsprechend umschalten
         if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
