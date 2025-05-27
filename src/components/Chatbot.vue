@@ -157,15 +157,6 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
-/* Einbindung einer benutzerdefinierten Schriftart */
-@font-face {
-  font-family: 'FigtreeVF';
-  src: url('https://fonts.example.com/FigtreeVF.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
-
 /* Styling für den Chatbot-Container */
 .chatbot-container {
   position: fixed; /* Fixiert den Chatbot an einer Stelle */
