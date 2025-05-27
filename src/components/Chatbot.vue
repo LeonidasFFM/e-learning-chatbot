@@ -88,14 +88,14 @@ const makeApiRequest = async (message: string): Promise<void> => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: 'Bearer app-2neBTGCabIAsEgXAQN82lN7Y',
+        Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`,
       },
       body: JSON.stringify({
         inputs: {},
         query: message,
         response_mode: 'streaming',
         conversation_id: conversationId.value,
-        user: 'abc-123',
+        user: 'tud-chatbot-user',
         files: [],
       }),
     })
