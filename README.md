@@ -17,15 +17,18 @@ cd Chatbot
 npm install
 ```
 
-### Lokale Entwicklungsumgebung starten
+### Lokale Entwicklungsumgebung starten (nur Frontend)
 
 ```bash
 npm run dev
 ```
 
+Der Chatbot ist dann im Browser erreichbar unter http://localhost:5173/
+(Standardport von Vite – kann ggf. abweichen, steht aber in der Konsole.)
+
 ## Architektur & Hosting
 
-- **Frontend:** Vue.js 3 (gehostet auf [Vercel](https://vercel.com/leonidasffms-projects/chatbot))
+- **Frontend:** Vue.js 3 (lokal oder gehostet z.B. auf Vercel)
 - **LLM:** Ollama mit [Phi-3 Mini](https://ollama.ai/library/phi3-mini)
 - **Embedding Model:** mxbai-embed-large
 - **API & Steuerung:** Dify.ai zur Anbindung des LLM und des Embedding-Modells
@@ -47,7 +50,7 @@ Der Chatbot kann mit einem `<iframe>` in eine Webseite eingebettet werden. Füge
 
 ```html
 <iframe
-  src="https://chatbottu.vercel.app/"
+  src="http://<SERVER_ANGEBEN>:3001/"
   width="400"
   height="500"
   style="border:none; border-radius:15px; overflow:hidden;"
@@ -55,6 +58,9 @@ Der Chatbot kann mit einem `<iframe>` in eine Webseite eingebettet werden. Füge
   scrolling="no"
 ></iframe>
 ```
+
+Passe <SERVER_ANGEBEN>:3001 auf die tatsächliche Adresse deines Deployments an.
+(z.B. http://localhost:3001/ für lokal, oder https://chatbot.tu-darmstadt.de/)
 
 Falls du den Chatbot als Button öffnen möchtest, kannst du diesen Code verwenden:
 
@@ -156,17 +162,6 @@ Falls du den Chatbot als Button öffnen möchtest, kannst du diesen Code verwend
   </body>
 </html>
 ```
-
-## Technologien
-
-- Vue.js 3
-- TypeScript
-- Node.js
-- Docker
-- Dify.ai
-- Ollama (Phi-3 Mini)
-- mxbai-embed-large (Embedding Model)
-- Vercel
 
 ## Kontakt
 
