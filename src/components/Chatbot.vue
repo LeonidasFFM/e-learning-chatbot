@@ -156,7 +156,7 @@ onMounted(() => {
   }, 1000)
 })
 </script>
-
+<style scoped>
 /* Styling für den Chatbot-Container */
 .chatbot-container {
   position: fixed; /* Fixiert den Chatbot an einer Stelle */
