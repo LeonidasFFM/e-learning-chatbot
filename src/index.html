@@ -72,7 +72,8 @@
   <body>
     <!-- Chatbot-Button, der das Chat-Fenster ein- und ausblendet -->
     <button id="chat-button">
-      <img src="assets/Icon-Chatbot-up.jpg" alt="Chat öffnen" id="chat-button-icon" />
+      <img src="assets/Icon-Chatbot-up.jpg" alt="Chat öffnen" id="chat-icon-up" />
+      <img src="assets/Icon-Chatbot-down.jpg" alt="Chat schließen" id="chat-icon-down" />
     </button>
 
     <!-- Chatbot-Container mit iFrame für die Chat-Anwendung -->
@@ -86,19 +87,16 @@
     </div>
 
     <script>
-      // Event-Listener für das Klicken auf den Chat-Button
       document.getElementById('chat-button').addEventListener('click', function () {
         var chatContainer = document.getElementById('chat-container')
-        var chatButtonIcon = document.getElementById('chat-button-icon')
+        var iconUp = document.getElementById('chat-icon-up')
+        var iconDown = document.getElementById('chat-icon-down')
 
-        // Überprüfen, ob das Chat-Fenster sichtbar ist und entsprechend umschalten
-        if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
-          chatContainer.style.display = 'block' // Chat anzeigen
-          chatButtonIcon.src = 'assets/Icon-Chatbot-down.jpg' // Icon für "schließen" setzen
-        } else {
-          chatContainer.style.display = 'none' // Chat ausblenden
-          chatButtonIcon.src = 'assets/Icon-Chatbot-up.jpg' // Icon für "öffnen" setzen
-        }
+        var isVisible = chatContainer.style.display === 'block'
+
+        chatContainer.style.display = isVisible ? 'none' : 'block'
+        iconUp.style.display = isVisible ? 'block' : 'none'
+        iconDown.style.display = isVisible ? 'none' : 'block'
       })
     </script>
   </body>
