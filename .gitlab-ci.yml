@@ -30,7 +30,7 @@ before_script:
 lint:
   tags:
     - docker
-  image: registry.hda.onl/nabla/containerbase/build-image:latest
+  image: registry.hda.onl/nabla/containerbase/node-22:latest
   stage: lint
   script:
     - npm install --no-save
@@ -41,7 +41,7 @@ lint:
 build:
   tags:
     - docker
-  image: registry.hda.onl/nabla/containerbase/build-image:latest
+  image: registry.hda.onl/nabla/containerbase/node-22:latest
   stage: build
   script:
     - npm install --no-save
