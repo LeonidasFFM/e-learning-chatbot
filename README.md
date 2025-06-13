@@ -162,10 +162,3 @@ Falls du den Chatbot als Button öffnen möchtest, kannst du diesen Code verwend
   </body>
 </html>
 ```
-
-## Kontakt
-
-Falls du Fragen hast, erreichst du mich unter:
-
-- **E-Mail:** [borchert.leonidas@gmail.com](mailto:borchert.leonidas@gmail.com)
-- **Discord:** @leonidas0312
