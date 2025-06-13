@@ -26,6 +26,17 @@ npm run dev
 Der Chatbot ist dann im Browser erreichbar unter http://localhost:5173/
 (Standardport von Vite – kann ggf. abweichen, steht aber in der Konsole.)
 
+### Lokaler Build für die Produktion
+
+```bash
+npm run build
+```
+
+### Favicon
+
+Das Favicon (`favicon.ico`) ist aktuell ein transparentes Icon ohne Symbol. Es wird automatisch im `<head>` eingebunden und im Browser neben der URL angezeigt.
+Falls du ein eigenes Favicon verwenden möchtest, ersetze einfach die Datei `public/favicon.ico`.
+
 ## Architektur & Hosting
 
 - **Frontend:** Vue.js 3 (lokal oder gehostet z.B. auf Vercel)
@@ -33,6 +44,10 @@ Der Chatbot ist dann im Browser erreichbar unter http://localhost:5173/
 - **Embedding Model:** mxbai-embed-large
 - **API & Steuerung:** Dify.ai zur Anbindung des LLM und des Embedding-Modells
 - **Lokal betrieben mit Docker** zur einfachen Verwaltung und Skalierbarkeit
+
+### Automatisierter Build (CI/CD)
+
+In `.gitlab-ci.yml` ist eine einfache Pipeline definiert, die bei Änderungen automatisch einen Produktions-Build (`npm run build`) erstellt und ein Docker-Image baut.
 
 ### Docker-Setup für lokale Nutzung
 
