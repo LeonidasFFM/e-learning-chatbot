@@ -1,0 +1,32 @@
+stages:
+  - build
+  - docker
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+# Nur für den build_job relevant
+before_script:
+  - apk add --no-cache docker-cli
+
+build_app:
+  stage: build
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npx vite build --base=/
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+
+docker_image:
+  stage: docker
+  image: docker:20.10.16
+  services:
+    - docker:dind
+  before_script: [] # Damit kein doppelter apk-Aufruf von oben passiert
+  script:
+    - docker build -t chatbot-final .
+  only:
+    - main
