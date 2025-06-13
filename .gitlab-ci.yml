@@ -1,32 +1,69 @@
-stages:
-  - build
-  - docker
-
+# Disable the Gradle Daemon, see https://docs.gradle.org/current/userguide/gradle_daemon.html#sec:ways_to_disable_gradle_daemon
 variables:
-  DOCKER_DRIVER: overlay2
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  CI: "true"
 
-# Nur für den build_job relevant
+stages:
+  - lint
+  - build
+  - pack
+  - manual
+
+cache:
+  paths:
+    - node_modules/
+
 before_script:
-  - apk add --no-cache docker-cli
+  - "####################### Preparation"
+  - mkdir -p artifacts
 
-build_app:
-  stage: build
-  image: node:20-alpine
+.always-artifact-template: &always-artifact-template
+  name: "$CI_JOB_NAME"
+  when: always
+  expire_in: 28d
+
+.short-artifact-template: &short-artifact-template
+  name: "$CI_JOB_NAME"
+  when: always
+  expire_in: 1d
+
+lint:
+  tags:
+    - docker
+  image: registry.hda.onl/nabla/containerbase/build-image:latest
+  stage: lint
   script:
-    - npm ci
-    - npx vite build --base=/
+    - npm install --no-save
+    - npm run lint
+  except:
+    -  /^dependabot.npm_and_yarn.*$/
+
+build:
+  tags:
+    - docker
+  image: registry.hda.onl/nabla/containerbase/build-image:latest
+  stage: build
+  script:
+    - npm install --no-save
+    - npm run build
   artifacts:
+    <<: *always-artifact-template
     paths:
       - dist/
-    expire_in: 1 hour
+  except:
+    -  /^dependabot.npm_and_yarn.*$/
 
-docker_image:
-  stage: docker
-  image: docker:20.10.16
-  services:
-    - docker:dind
-  before_script: [] # Damit kein doppelter apk-Aufruf von oben passiert
+pack:
+  tags:
+    - docker
+  image: registry.hda.onl/nabla/containerbase/docker:latest
+  stage: pack
+  before_script:
+    - export REVISION=$(git rev-parse --short HEAD)
   script:
-    - docker build -t chatbot-final .
-  only:
-    - main
+    - docker build --pull -t registry.hda.onl/${CI_PROJECT_PATH}/frontend:latest -t registry.hda.onl/${CI_PROJECT_PATH}/frontend:${REVISION} .
+    - "[ \"$CI_DEFAULT_BRANCH\" == \"$CI_COMMIT_REF_NAME\" ] && docker push registry.hda.onl/${CI_PROJECT_PATH}/frontend:${REVISION} || [ \"$CI_DEFAULT_BRANCH\" != \"$CI_COMMIT_REF_NAME\" ]"
+    - "[ \"$CI_DEFAULT_BRANCH\" == \"$CI_COMMIT_REF_NAME\" ] && docker push registry.hda.onl/${CI_PROJECT_PATH}/frontend:latest || [ \"$CI_DEFAULT_BRANCH\" != \"$CI_COMMIT_REF_NAME\" ]"
+  except:
+    -  /^dependabot.npm_and_yarn.*$/
+ 
