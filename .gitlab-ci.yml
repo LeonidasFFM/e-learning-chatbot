@@ -1,4 +1,16 @@
 # Disable the Gradle Daemon, see https://docs.gradle.org/current/userguide/gradle_daemon.html#sec:ways_to_disable_gradle_daemon
+stages:
+  - lint
+  - build
+  - docker
+
+lint:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npm run lint
+
 variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
   CI: "true"
