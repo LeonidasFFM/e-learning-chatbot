@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div
     class="chatbot-container"
@@ -50,7 +51,7 @@ const userInput = ref('') // Speichert die Benutzereingabe
 const chatWindow = ref<HTMLElement | null>(null) // Referenz für das Chat-Fenster
 
 // Eigenschaften (Props) für anpassbare Farben
-const props = defineProps({
+defineProps({
   primaryColor: {
     type: String,
     default: '#005AA9',
