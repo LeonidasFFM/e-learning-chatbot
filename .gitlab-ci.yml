@@ -6,7 +6,7 @@ stages:
 
 lint:
   stage: lint
-  image: node:20-alpine
+  image: registry.hda.onl/nabla/containerbase/build-image:latest
   script:
     - npm ci
     - npm run lint
