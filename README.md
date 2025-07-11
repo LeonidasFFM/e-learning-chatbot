@@ -1,6 +1,6 @@
 # E-Learning Chatbot
 
-Ein lokal betriebener E-Learning-Chatbot.
+Ein lokal betriebener E-Learning-Chatbot für die TU Darmstadt, basierend auf gecrawlten Inhalten einer Lernplattform.
 
 ## Einrichtung & Installation
 
@@ -45,6 +45,73 @@ Falls du ein eigenes Favicon verwenden möchtest, ersetze einfach die Datei `pub
 - **API & Steuerung:** Dify.ai zur Anbindung des LLM und des Embedding-Modells
 - **Lokal betrieben mit Docker** zur einfachen Verwaltung und Skalierbarkeit
 
+## Dify-Konfiguration & Datenanbindung
+
+### Genutzte Datenquelle
+
+Die Wissensdatenbank basiert auf öffentlich zugänglichen Inhalten der E-Learning-Website der TU Darmstadt. Diese wurden mithilfe von [Firecrawl](https://firecrawl.dev/) gecrawlt und als reiner Text exportiert.
+
+Die extrahierten Inhalte wurden anschließend über die Dify-Weboberfläche als Knowledge Base importiert und sind für Retrieval-Augmented Generation (RAG) verfügbar.
+
+### RAG-Setup in Dify.ai
+
+In Dify wurde eine eigene Wissensdatenbank (Knowledge Base) angelegt, die mit den gecrawlten Inhalten befüllt wurde.
+
+Verwendetes Embedding-Modell: `mxbai-embed-large`  
+Suchmodus: Hybrid (semantic + keyword)  
+Max. Resultate: 5 Dokumente pro Anfrage
+
+Die Wissensdatenbank ist direkt mit dem LLM-Agenten verbunden.
+
+### Prompt-Design
+
+Der System-Prompt wurde direkt in der Dify-Studio-Oberfläche definiert. Der Chatbot soll sich verhalten wie ein Mitarbeiter der Technischen Universität Darmstadt. Die genaue Anweisung lautet:
+
+„Du bist ein Mitarbeiter der Technischen Uni Darmstadt und hast Informationen, die ich dir hinzugefügt habe.“
+
+Diese Anweisung wurde als fester Kontext für jede Interaktion definiert. Sie wird automatisch vor jede Nutzereingabe gesetzt und hilft, die Antwort korrekt zu formulieren.
+
+### Dify-Backend
+
+Nach dem Start mit docker-compose up -d sind folgende Dify-Komponenten verfügbar:
+
+API-Endpunkt:
+http://localhost/v1
+Wird vom Frontend genutzt für Chat-Anfragen, Datei-Uploads etc.
+→ Test: öffne die URL im Browser, du solltest eine JSON-Ausgabe wie { "welcome": "Dify OpenAPI", ... } sehen.
+
+Admin-Oberfläche (Dify Studio):
+http://localhost/apps
+Über die Dify-Studio-Oberfläche kannst du:
+• Apps konfigurieren (z. B. deinen E-Learning-Chatbot)
+• API-Keys generieren und verwalten
+• Wissen (Knowledge Base) hinzufügen oder bearbeiten
+• Prompts und RAG-Parameter anpassen
+
+Wichtig: Alle Einstellungen bleiben durch das Volume chatbot_pgdata dauerhaft erhalten, auch nach Neustarts.
+
+### Workflow-Struktur in Dify
+
+Die Anwendung folgt einem modularen Workflow: 1. Der Nutzer gibt über das Frontend eine Nachricht ein. 2. Diese Nachricht wird an die lokale Dify-API (Dify /v1/chat-messages) übermittelt. 3. Dify prüft anhand der Retrieval-Einstellungen, ob relevante Inhalte in der angebundenen Wissensdatenbank existieren. 4. Falls passende Inhalte vorhanden sind, werden sie dem LLM als Kontext übergeben (RAG). 5. Die Antwort des LLM wird an das Frontend zurückgegeben.
+
+Die Kommunikation zwischen Frontend und API erfolgt via HTTP POST an /v1/chat-messages. Der API-Key wird im Frontend über eine Umgebungsvariable (VITE_API_KEY) bereitgestellt und in der Authorization-Header-Zeile gesetzt. Somit ist ein sicherer Zugriff auf den LLM-Agenten gewährleistet.
+
+Die Dify-Anwendung wird vollständig lokal mit Docker betrieben. Dadurch ist der gesamte Ablauf offline möglich, und es werden keine externen Server benötigt.
+
+### API-Key & Umgebungsvariablen
+
+Um das Frontend mit deiner lokalen Dify-Instanz zu verbinden, braucht es einen gültigen API-Key und die passende Endpoint-URL als Umgebungsvariablen.
+
+1. API-Key in Dify erzeugen
+   – http://localhost/apps öffnen → Workspace-Menü API Keys
+   – Create new Secret key anklicken und den angezeigten Schlüssel (app\_…) kopieren
+2. .env.local im Frontend-Root anlegen
+   Inhalt der Datei:
+   VITE_API_ENDPOINT=http://localhost/v1
+   VITE_API_KEY= (hier KEY
+3. Frontend neu starten
+   Terminal beenden (Ctrl +C) und erneut npm run dev ausführen, erst dann werden die neuen Variablen eingelesen.
+
 ### Automatisierter Build (CI/CD)
 
 In `.gitlab-ci.yml` ist eine einfache Pipeline definiert, die bei Änderungen automatisch einen Produktions-Build (`npm run build`) erstellt und ein Docker-Image baut.
@@ -56,8 +123,6 @@ Falls du den Chatbot lokal ausführen möchtest, kannst du ihn mit Docker starte
 ```bash
 docker-compose up -d
 ```
-
-Falls Änderungen an der API-Schnittstelle nötig sind, stelle sicher, dass Ollama und Dify.ai korrekt konfiguriert sind.
 
 ## Einbettung des Chatbots
 
