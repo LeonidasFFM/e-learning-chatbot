@@ -57,6 +57,7 @@ Die Wissensdatenbank basiert auf öffentlich zugänglichen Inhalten der E-Learni
 Diese wurden mithilfe von [Firecrawl](https://firecrawl.dev/) gecrawlt und als reiner Text exportiert.
 
 Die extrahierten Inhalte wurden über die Dify-Weboberfläche als Knowledge Base importiert und sind für Retrieval-Augmented Generation (RAG) verfügbar.
+Ergänzend wurden zusätzlich einige Websiten direkt per URL in Dify importiert (s. dify/knowledge/website_links.txt), die Crawler-Texte liegen unter dify/knowledge/Crawler_Inhalte.txt.
 
 ### RAG-Setup in Dify.ai
 
