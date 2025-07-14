@@ -104,6 +104,8 @@ Nach dem Start mit `docker-compose up -d` sind folgende Dify-Komponenten lokal e
 4. Falls Inhalte gefunden werden, werden diese dem LLM als Kontext übergeben (RAG)
 5. Die Antwort wird vom LLM generiert und an das Frontend zurückgegeben
 
+Der in Dify konfigurierte Workflow des Chatbots wurde als YAML-Datei (workflow-dsl.yml) gespeichert und liegt im dify/ Ordner. Er enthält alle relevanten Einstellungen, wie Modellkonfiguration, Datenanbindnung oder Prompts.
+
 **Sicherheit:**\
 Die API verwendet einen Authorization-Header mit API-Key, bereitgestellt als Umgebungsvariable `VITE_API_KEY`.
 
